@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Passé Composé - Prof. Maria Grazia Bianco</title>
+    <style>
+        :root {
+            --fluo-pink: #FF1493;
+            --hot-pink: #FF69B4;
+            --neon-pink: #FF007F;
+            --soft-pink: #FFF0F5;
+            --dark-pink: #880E4F;
+            --white: #ffffff;
+            --success: #00b894;
+            --error: #d63031;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--soft-pink);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--fluo-pink), var(--neon-pink));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            padding: 12px 24px;
+            border: 2px solid var(--fluo-pink);
+            background: white;
+            color: var(--fluo-pink);
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button.active, nav button:hover {
+            background: var(--fluo-pink);
+            color: white;
+        }
+
+        .section { display: none; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        .section.active { display: block; animation: fadeIn 0.6s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--fluo-pink); border-bottom: 3px solid var(--hot-pink); padding-bottom: 10px; margin-bottom: 20px; }
+        h3 { color: var(--dark-pink); margin: 20px 0 10px; }
+
+        .theory-card {
+            background: #fff9fb;
+            border-left: 6px solid var(--neon-pink);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .exercise-block {
+            border: 1px solid var(--hot-pink);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .input-row { margin: 15px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+        
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        input[type="text"]:focus { border-color: var(--fluo-pink); }
+
+        .btn-check {
+            background: var(--fluo-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn-check:hover { opacity: 0.9; }
+
+        .feedback { font-weight: bold; margin-left: 10px; display: inline-block; min-width: 20px; }
+        .correct { color: var(--success); }
+        .wrong { color: var(--error); }
+
+        .solution { display: none; color: var(--dark-pink); font-style: italic; margin-top: 5px; font-size: 0.9em; background: #fff5f8; padding: 5px; border-radius: 4px; }
+
+        .grid-conjugaison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .footer-signature {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            background: var(--fluo-pink);
+            color: white;
+            font-weight: bold;
+        }
+
+        .img-hero {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .master-grid-50 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .master-grid-50 { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MAÎTRISER LE PASSÉ COMPOSÉ</h1>
+    <p>Guide complet et exercices d'application</p>
+    <div style="margin-top:15px; font-weight:bold;">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</div>
+</header>
+
+<div class="container">
+    <nav>
+        <button onclick="tab('home')" id="btn-home" class="active">Accueil</button>
+        <button onclick="tab('theorie')" id="btn-theorie">Théorie</button>
+        <button onclick="tab('conjugaison')" id="btn-conjugaison">1. Conjugaison</button>
+        <button onclick="tab('negation')" id="btn-negation">2. Négation</button>
+        <button onclick="tab('accord')" id="btn-accord">3. L'Accord (50 ex.)</button>
+        <button onclick="tab('ressources')" id="btn-ressources">Ressources</button>
+    </nav>
+
+    <!-- ACCUEIL -->
+    <div id="home" class="section active">
+        <h2>Bienvenue dans votre espace d'apprentissage</h2>
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80" alt="Études" class="img-hero">
+        <p>Ce site regroupe <strong>tous les exercices</strong> de vos documents de cours. Nous allons explorer la formation du passé composé, la gestion de la négation et la complexité de l'accord du participe passé.</p>
+        <div class="theory-card" style="margin-top:20px;">
+            <p><strong>Objectif Didactique :</strong> Consolider l'emploi du passé composé à travers une pratique intensive et autocorrective.</p>
+        </div>
+        <p style="text-align:center; margin-top:20px;"><em>SITE CREATED BY PROF. MARIA GRAZIA BIANCO - 2026</em></p>
+    </div>
+
+    <!-- THEORIE -->
+    <div id="theorie" class="section">
+        <h2>Résumé Théorique</h2>
+        <div class="theory-card">
+            <h3>1. La Structure</h3>
+            <p>Le passé composé = Auxiliaire (avoir ou être) au présent + Participe Passé.</p>
+        </div>
+        <div class="theory-card">
+            <h3>2. Le choix de l'auxiliaire</h3>
+            <ul>
+                <li><strong>ÊTRE :</strong> Verbes de la "maison" (mouvement/état) + Verbes pronominaux.</li>
+                <li><strong>AVOIR :</strong> Tous les autres verbes.</li>
+            </ul>
+        </div>
+        <div class="theory-card">
+            <h3>3. L'Accord du Participe Passé</h3>
+            <ul>
+                <li><strong>Avec ÊTRE :</strong> S'accorde toujours avec le SUJET en genre et en nombre.</li>
+                <li><strong>Avec AVOIR :</strong> S'accorde avec le COD seulement s'il est placé AVANT le verbe.</li>
+                <li><strong>Cas Pronominaux :</strong> S'accorde avec le pronom réfléchi s'il est COD. Pas d'accord si le COD suit o se il verbo è indiretto.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- EXERCICES 1: CONJUGAISON -->
+    <div id="conjugaison" class="section">
+        <h2>1. Conjugaison Complète</h2>
+        <p>Conjuguez les verbes suivants au passé composé (Sylvie Auger) :</p>
+        
+        <div class="grid-conjugaison">
+            <div class="exercise-block">
+                <h3>ALLER (être)</h3>
+                <div class="input-row">Je <input type="text" data-ans="suis allé"></div>
+                <div class="input-row">Tu <input type="text" data-ans="es allé"></div>
+                <div class="input-row">Il/Elle <input type="text" data-ans="est allé(e)"></div>
+                <div class="input-row">Nous <input type="text" data-ans="sommes allés"></div>
+                <div class="input-row">Vous <input type="text" data-ans="êtes allés"></div>
+                <div class="input-row">Ils/Elles <input type="text" data-ans="sont allé(e)s"></div>
+            </div>
+
+            <div class="exercise-block">
+                <h3>MANGER (avoir)</h3>
+                <div class="input-row">Je <input type="text" data-ans="ai mangé"></div>
+                <div class="input-row">Tu <input type="text" data-ans="as mangé"></div>
+                <div class="input-row">Elle <input type="text" data-ans="a mangé"></div>
+                <div class="input-row">Nous <input type="text" data-ans="avons mangé"></div>
+                <div class="input-row">Vous <input type="text" data-ans="avez mangé"></div>
+                <div class="input-row">Ils <input type="text" data-ans="ont mangé"></div>
+            </div>
+
+            <div class="exercise-block">
+                <h3>FINIR (avoir)</h3>
+                <div class="input-row">J' <input type="text" data-ans="ai fini"></div>
+                <div class="input-row">Tu <input type="text" data-ans="as fini"></div>
+                <div class="input-row">Nous <input type="text" data-ans="avons fini"></div>
+                <div class="input-row">Ils <input type="text" data-ans="ont fini"></div>
+            </div>
+
+            <div class="exercise-block">
+                <h3>SORTIR (être)</h3>
+                <div class="input-row">Je <input type="text" data-ans="suis sorti"></div>
+                <div class="input-row">Elle <input type="text" data-ans="est sortie"></div>
+                <div class="input-row">Ils <input type="text" data-ans="sont sortis"></div>
+            </div>
+        </div>
+        <div style="margin-top:20px;">
+            <button class="btn-check" onclick="checkAllInPage('conjugaison')">Vérifier cette section</button>
+        </div>
+    </div>
+
+    <!-- EXERCICES 2: NEGATION -->
+    <div id="negation" class="section">
+        <h2>2. La Forme Négative</h2>
+        <p>Répondez aux questions (Négatif + Affirmation) - Passé composé 2 :</p>
+        
+        <div class="exercise-block">
+            <div class="input-row">
+                1) - Tu es descendu dans le jardin ?<br>
+                - Non, je <input type="text" data-ans="ne suis pas descendu">, je <input type="text" data-ans="suis resté"> sur la terrasse.
+            </div>
+            <div class="input-row">
+                2) - Elle a peint la salle de bains ?<br>
+                - Non, elle <input type="text" data-ans="n'a pas peint">, elle <input type="text" data-ans="a fait"> du bricolage.
+            </div>
+            <div class="input-row">
+                3) - Vous avez installé les étagères ?<br>
+                - Non, nous <input type="text" data-ans="n'avons pas installé">, nous <input type="text" data-ans="avons monté"> l'armoire.
+            </div>
+            <div class="input-row">
+                4) - Ils sont venus à midi ?<br>
+                - Non, ils <input type="text" data-ans="ne sont pas venus">, ils <input type="text" data-ans="sont arrivés"> le soir.
+            </div>
+            <div class="input-row">
+                5) - Tu es montée au premier étage ?<br>
+                - Non, je <input type="text" data-ans="ne suis pas montée">, je <input type="text" data-ans="suis allée"> au grenier.
+            </div>
+        </div>
+        <button class="btn-check" onclick="checkAllInPage('negation')">Vérifier cette section</button>
+    </div>
+
+    <!-- EXERCICES 3: L'ACCORD DES 50 PHRASES -->
+    <div id="accord" class="section">
+        <h2>3. L'Accord du Participe Passé (C1-C2)</h2>
+        <p>Accordez le participe passé entre parenthèses si nécessaire (Les 50 phrases du PDF) :</p>
+        
+        <div class="master-grid-50" id="grid50">
+            <!-- Populated by JS -->
+        </div>
+        
+        <div style="margin-top:30px; display:flex; gap:10px; flex-wrap: wrap;">
+            <button class="btn-check" onclick="checkAllInPage('accord')">Vérifier tout</button>
+            <button class="btn-check" style="background:#636e72" onclick="showSolutions('accord')">Afficher les solutions</button>
+        </div>
+    </div>
+
+    <!-- RESSOURCES -->
+    <div id="ressources" class="section">
+        <h2>Teaching and Studying Resources</h2>
+        <div class="theory-card">
+            <p>Retrouvez ici des liens pour approfondir vos connaissances :</p>
+            <ul style="margin: 15px 0 0 20px;">
+                <li><a href="https://www.bescherelle.com" target="_blank" style="color:var(--fluo-pink)">Bescherelle en ligne</a></li>
+                <li><a href="https://wordwall.net" target="_blank" style="color:var(--fluo-pink)">Exercices de soutien (Wordwall)</a></li>
+                <li><a href="https://www.ortholud.com" target="_blank" style="color:var(--fluo-pink)">Ortholud - Le Passé Composé</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-signature">
+        SITE CREATED BY PROF. MARIA GRAZIA BIANCO - 2026
+    </div>
+</div>
+
+<script>
+    function tab(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('btn-' + id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    const sentences50 = [
+        { q: "Les chercheuses sont (arriver) très tôt.", a: "arrivées" },
+        { q: "Les décisions sont (prendre) après négociations.", a: "prises" },
+        { q: "Les candidates se sont (révéler) brillantes.", a: "révélées" },
+        { q: "Les œuvres sont (rester) inconnues.", a: "restées" },
+        { q: "Les conclusions sont (devenir) évidentes.", a: "devenues" },
+        { q: "Les erreurs qu'il a (commettre) sont corrigées.", a: "commises" },
+        { q: "Les lettres que j'ai (envoyer) hier.", a: "envoyées" },
+        { q: "Les hypothèses qu'ils avaient (formuler).", a: "formulées" },
+        { q: "Les mesures qu'elle a (prendre).", a: "prises" },
+        { q: "Les critiques que nous avons (recevoir).", a: "reçues" },
+        { q: "Les arguments qu'elle a (avancer).", a: "avancés" },
+        { q: "Les promesses qu'ils avaient (faire).", a: "faites" },
+        { q: "Les décisions que le comité a (adopter).", a: "adoptées" },
+        { q: "Les idées qu'il a (proposer).", a: "proposées" },
+        { q: "Les analyses que j'ai (réaliser).", a: "réalisées" },
+        { q: "Je les ai (examiner) avec soin.", a: "examinées" },
+        { q: "Il l'a (juger) nécessaire.", a: "jugée" },
+        { q: "Nous les avons (considérer).", a: "considérées" },
+        { q: "Elle les a (reconnaître) immédiatement.", a: "reconnues" },
+        { q: "Vous l'avez (accepter) sans réserve.", a: "acceptée" },
+        { q: "Elles se sont (expliquer) clairement.", a: "expliquées" },
+        { q: "Ils se sont (rencontrer) au parc.", a: "rencontrés" },
+        { q: "Les expertes se sont (succéder).", a: "succédé" },
+        { q: "Elles se sont (souri) avec malice.", a: "souri" },
+        { q: "Ils se sont (téléphoner) hier.", a: "téléphoné" },
+        { q: "Les documents qu'ils se sont (échanger).", a: "échangés" },
+        { q: "Les promesses qu'ils se sont (faire).", a: "faites" },
+        { q: "Les torts qu'ils se sont (causer).", a: "causés" },
+        { q: "Les questions qu'ils se sont (poser).", a: "posées" },
+        { q: "Les cadeaux qu'elles se sont (offrir).", a: "offerts" },
+        { q: "Les fleurs qu'elle a (cueillir).", a: "cueillies" },
+        { q: "Les livres que vous avez (lire).", a: "lus" },
+        { q: "Les chansons qu'on a (entendre).", a: "entendues" },
+        { q: "Les photos qu'il a (prendre).", a: "prises" },
+        { q: "Les poèmes que j'ai (écrire).", a: "écrits" },
+        { q: "Les tâches qu'elle a (accomplir).", a: "accomplies" },
+        { q: "Les obstacles qu'ils ont (surmonter).", a: "surmontés" },
+        { q: "Les fruits qu'on a (récolter).", a: "récoltés" },
+        { q: "Les films que nous avons (voir).", a: "vus" },
+        { q: "Les outils qu'il a (utiliser).", a: "utilisés" },
+        { q: "Les idées qui se sont (imposer).", a: "imposées" },
+        { q: "Les règles qu'elle s'est (imposer).", a: "imposées" },
+        { q: "Les résultats qu'ils ont (rendre) publics.", a: "rendus" },
+        { q: "Les critiques qu'elle s'est (entendre) adresser.", a: "entendu" },
+        { q: "Les responsabilités qu'ils se sont (attribuer).", a: "attribuées" },
+        { q: "Les décisions qu'il s'est vu (faire) appliquer.", a: "fait" },
+        { q: "Les contraintes qu'elle s'est (voir) accepter.", a: "vue" },
+        { q: "Les erreurs qu'ils se sont (entendre) reprocher.", a: "entendu" },
+        { q: "Les consignes qu'on a (faire) suivre.", a: "fait" },
+        { q: "Les conclusions qu'elle s'est (voir) refuser.", a: "vue" }
+    ];
+
+    const grid = document.getElementById('grid50');
+    sentences50.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'exercise-block';
+        div.style.padding = '15px';
+        div.innerHTML = `
+            <strong>${i+1}.</strong> ${item.q}<br>
+            <div class="input-row">
+                <input type="text" data-ans="${item.a}">
+                <span class="feedback"></span>
+            </div>
+            <div class="solution">Correction: ${item.a}</div>
+        `;
+        grid.appendChild(div);
+    });
+
+    function checkAllInPage(pageId) {
+        const section = document.getElementById(pageId);
+        const inputs = section.querySelectorAll('input[type="text"]');
+        
+        inputs.forEach(input => {
+            const val = input.value.trim().toLowerCase();
+            const ans = input.getAttribute('data-ans').toLowerCase();
+            
+            // Fix: Create feedback element if it doesn't exist to avoid Null pointer error
+            let feedback = input.parentElement.querySelector('.feedback');
+            if (!feedback) {
+                feedback = document.createElement('span');
+                feedback.className = 'feedback';
+                input.parentElement.appendChild(feedback);
+            }
+            
+            if (val === "") {
+                input.style.borderColor = "#ddd";
+                feedback.textContent = "";
+            } else if (val === ans || (ans.includes('(') && checkFlexibleAns(val, ans))) {
+                input.style.borderColor = "var(--success)";
+                feedback.textContent = "✓";
+                feedback.className = "feedback correct";
+            } else {
+                input.style.borderColor = "var(--error)";
+                feedback.textContent = "✗";
+                feedback.className = "feedback wrong";
+            }
+        });
+    }
+
+    // Helper for optional characters like allé(e)
+    function checkFlexibleAns(val, ans) {
+        const base = ans.replace(/\(.*\)/g, '');
+        const full = ans.replace('(', '').replace(')', '');
+        return val === base || val === full;
+    }
+
+    function showSolutions(pageId) {
+        const section = document.getElementById(pageId);
+        section.querySelectorAll('.solution').forEach(s => s.style.display = 'block');
+    }
+</script>
+
+</body>
+</html>
